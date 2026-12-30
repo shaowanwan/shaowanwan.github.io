@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shaowan Liang · Research and projects</title>
+  <meta name="description" content="Shaowan Liang studies how language models find and use evidence. Research on attention, multi-hop retrieval and reasoning, with links to open-source projects.">
+  <meta name="theme-color" content="#fcfcfb">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./art.js"></script>
+</head>
+<body id="top">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3.3 6 8.7 6.7L20.7 6"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.55 11.55 0 0 0-3.66 22.5c.58.1.79-.25.79-.55v-2.16c-3.21.7-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.97.1-.75.4-1.26.74-1.55-2.56-.29-5.26-1.28-5.26-5.71 0-1.26.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.06 0 0 .99-.32 3.18 1.19a11 11 0 0 1 5.8 0c2.21-1.51 3.18-1.19 3.18-1.19.64 1.59.24 2.77.12 3.06a4.49 4.49 0 0 1 1.19 3.11c0 4.44-2.7 5.41-5.28 5.7.42.36.79 1.07.79 2.16v3.15c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .7Z"/></symbol>
+  <symbol id="plus" viewBox="0 0 20 20"><path d="M3 10h14m-7-7v14"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap masthead">
+  <a class="brand" href="#top" aria-label="Shaowan Liang, home"><img src="./mark.svg" width="45" height="38" alt=""><span>Shaowan Liang</span></a>
+  <nav aria-label="Main navigation">
+    <a href="#research">Research</a><a href="#projects">Projects</a><a href="#background">Background</a>
+  </nav>
+</header>
+<main id="main" class="wrap">
+  <section class="intro" aria-labelledby="name">
+    <div class="opening">
+      <div class="location"><svg class="icon"><use href="#pin"/></svg>The Hague, Netherlands</div>
+      <h1 id="name">Shaowan Liang<span>.</span></h1>
+      <p class="lead">I study how language models <em>find and use evidence</em> across multiple documents.</p>
+      <p class="bio">I recently completed my MSc in Computer Science at Leiden University. Before that, I built recommender systems and led a machine learning team in industry.</p>
+      <div class="links"><a class="email" href="mailto:shaowan007@gmail.com"><svg class="icon"><use href="#mail"/></svg>Email me</a><a class="github" href="https://github.com/shaowanwan" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#git"/></svg>GitHub</a></div>
+    </div>
+    <div class="art" aria-hidden="true"><canvas id="weave" width="1120" height="940"></canvas></div>
+  </section>
+  <section id="research">
+    <h2>Selected research</h2>
+    <article class="feature">
+      <div class="plate"><svg id="attention" viewBox="0 0 440 250" aria-hidden="true"></svg></div>
+      <div class="story">
+        <p class="kicker">Independent project <span>2026</span></p>
+        <h3>Reranking passages with attention</h3>
+        <p>Can a language model rank passages without generating a single token? I used 128 attention heads in Qwen2.5-7B to score passages and fine-tuned the model’s query and key projections with LoRA.</p>
+        <div class="actions">
+          <a href="https://github.com/shaowanwan/attn-rerank-lora" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#git"/></svg>Code</a>
+          <button type="button" aria-controls="results" aria-expanded="false"><svg class="icon"><use href="#plus"/></svg>Results</button>
+        </div>
+      </div>
+      <div id="results" class="more" hidden>
+        <div><h4>What changed after fine-tuning?</h4>
+        <p>On MuSiQue, the share of supporting passages in the top five rose by 3.0 percentage points. I trained 0.8 million parameters on 300 MuSiQue questions and tested transfer to 2WikiMultiHopQA without training on it.</p></div>
+        <div class="table-wrap">
+          <table><caption>Recall@5 · NV-Embed-v2 candidates</caption>
+          <thead><tr><th scope="col">Dataset</th><th scope="col">Attention</th><th scope="col">+ LoRA</th></tr></thead>
+          <tbody><tr><th scope="row">MuSiQue</th><td>0.698</td><td>0.728</td></tr>
+          <tr><th scope="row">2WikiMultiHopQA</th><td>0.828</td><td>0.840</td></tr></tbody></table>
+          <small>Pilot evaluation on 100 questions per dataset.</small>
+        </div>
+      </div>
+    </article>
+    <article class="feature">
+      <div class="plate graph"><svg id="bridge" viewBox="0 0 440 250" aria-hidden="true"></svg></div>
+      <div class="story">
+        <p class="kicker">MSc thesis <span>Leiden University</span></p>
+        <h3>BRIDGE-Prop</h3>
+        <p>A passage that connects two facts may share very few words with the question. I used an LLM to predict the missing links, then searched a knowledge graph from those intermediate entities.</p>
+        <div class="actions">
+          <button type="button" aria-controls="thesis" aria-expanded="false"><svg class="icon"><use href="#plus"/></svg>Research details</button>
+        </div>
+      </div>
+      <div id="thesis" class="more" hidden>
+        <div><h4>Reasoning-guided retrieval</h4>
+        <p>The predicted entities seed a personalised PageRank search. This lets evidence several steps away from the original question surface earlier in retrieval, without training another model.</p></div>
+        <div><p class="kicker">Manuscript in preparation</p>
+        <p class="paper"><cite>BRIDGE-Prop: Reasoning-Guided Bridge Propagation for Multi-Hop Retrieval</cite></p>
+        <p>Shaowan Liang, Tessa Verhoef and Michiel van der Meer</p></div>
+      </div>
+    </article>
+  </section>
+  <section id="projects">
+    <h2>Selected projects</h2>
+    <article class="feature" id="paper-agent">
+      <div class="plate evidence">
+        <svg viewBox="0 0 440 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g stroke="#a296d1" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="34" y="46" width="130" height="160" rx="6" fill="#e1dcf8" transform="rotate(-7 99 126)"/>
+            <rect x="45" y="42" width="130" height="160" rx="6" fill="#eeeafe" transform="rotate(-3 110 122)"/>
+            <rect x="55" y="36" width="132" height="166" rx="6" fill="#fff" stroke="#7662b6"/>
+            <path stroke="#5742aa" stroke-width="3" d="M70 52h86m-86 7h52"/>
+            <path d="M70 69h102M70 77h47m-47 6h45m-45 6h48m-48 6h42m-42 6h46m-46 6h36"/>
+            <rect x="125" y="76" width="47" height="34" rx="2" fill="#eeebff" stroke="none"/>
+            <g fill="#8470c9" stroke="none">
+              <path d="M130 94q13-14 29-1l8-5-1 12-7-5q-17 10-29-1"/>
+              <circle cx="136" cy="93" r="1.3" fill="#fff"/>
+            </g>
+            <path d="M70 121h102m-102 6h74m-74 19h96m-96 6h100m-100 6h48m-48 20h100m-100 6h82"/>
+            <g fill="#ddd4ff" stroke="none"><rect x="67" y="132" width="107" height="9" rx="2"/><rect x="67" y="163" width="94" height="9" rx="2"/></g>
+            <path d="M70 136.5h99m-99 31h86" stroke="#6b4fcb" stroke-width="2"/>
+            <path d="M175 136.5C231 136.5 222 80 275 80M163 167.5C223 167.5 220 166 271 166" stroke="#6946c7" stroke-width="1.7" stroke-dasharray="3 4"/>
+            <g fill="#7151cc" stroke="#fff"><circle cx="175" cy="136.5" r="4"/><circle cx="163" cy="167.5" r="4"/></g>
+            <path d="M334 52v13m0 0H275v15m59-15h58v15m-58-15v15M275 80v23m59-23v23m58-23v23" stroke-width="1.6"/>
+            <rect x="293" y="32" width="82" height="23" rx="11.5" fill="#6c50bd" stroke="none"/>
+            <path d="M307 43.5h54" stroke="#e8e4ff" stroke-width="2"/>
+            <g fill="#d2c8f5"><circle cx="334" cy="80" r="6"/><circle cx="392" cy="80" r="6"/></g>
+            <path d="M334 80v20m58-20v20" stroke-dasharray="2 3"/>
+            <circle cx="275" cy="80" r="11" fill="#dbd0ff" stroke="none"/>
+            <circle cx="275" cy="80" r="6" fill="#6545be" stroke="#fff"/>
+            <g fill="#e0daf6"><rect x="311" y="102" width="46" height="22" rx="4"/><rect x="369" y="102" width="46" height="22" rx="4"/></g>
+            <path d="M320 113h28m30 0h28" stroke-width="2"/>
+            <rect x="252" y="102" width="46" height="22" rx="4" fill="#826ad3" stroke="#745cc7"/>
+            <path d="M261 113h28" stroke="#fff" stroke-width="2"/>
+            <path d="M275 124v20" stroke="#6c50bd" stroke-width="1.7"/>
+            <rect x="252" y="144" width="163" height="57" rx="6" fill="#fff" stroke="#7761ba"/>
+            <path d="M282 158h69" stroke="#7254c1" stroke-width="2.5"/>
+            <path d="M282 168h119m-119 7h107m-107 7h115m-115 7h51"/>
+            <circle cx="267" cy="165" r="8" fill="#e5ddff" stroke="none"/>
+            <path d="m263.5 165 2.4 2.5 4.7-5.3" stroke="#6545be" stroke-width="1.8"/>
+          </g>
+          <g fill="#514778" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="14">
+            <text x="121" y="232">Source paper</text><text x="334" y="232">Evidence map</text>
+          </g>
+        </svg>
+      </div>
+      <div class="story">
+        <p class="kicker">Scientific NLP <span>Evidence explorer</span></p>
+        <h3>LLM-based evidence extraction and exploration</h3>
+        <p>I built a prototype LLM agent to extract claims and supporting passages from three freshwater ecology papers, then reviewed and corrected its drafts. An interactive map lets readers compare findings and open the highlighted passages in each paper.</p>
+        <div class="actions">
+          <a href="https://shaowanwan.github.io/ecoaire-submission/" target="_blank" rel="noopener noreferrer" aria-label="Live demo of the interactive evidence explorer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>Live demo</a>
+          <a href="https://github.com/shaowanwan/ecoaire-extraction-agent" target="_blank" rel="noopener noreferrer" aria-label="Paper extraction agent code on GitHub"><svg class="icon"><use href="#git"/></svg>Agent code</a>
+          <a href="https://github.com/shaowanwan/ecoaire-submission" target="_blank" rel="noopener noreferrer" aria-label="Evidence explorer website code on GitHub"><svg class="icon"><use href="#git"/></svg>Website code</a>
+        </div>
+      </div>
+    </article>
+    <article class="project">
+      <h3>Multi-hop RAG baselines</h3>
+      <p>This benchmark compares dense and graph retrieval and tests three reasoning strategies. On 100 MuSiQue questions, iterative retrieval reached 30% exact match with either retriever.</p>
+      <a href="https://github.com/shaowanwan/multihop-rag-baselines" target="_blank" rel="noopener noreferrer" aria-label="Multi-hop RAG baselines on GitHub"><svg class="icon"><use href="#git"/></svg>Code</a>
+    </article>
+    <article class="project">
+      <h3>Bayesian prompt optimisation</h3>
+      <p>MIPROv2 optimises prompts for a ReAct agent that gathers evidence across multiple documents to verify claims in HoVer.</p>
+      <a href="https://github.com/shaowanwan/bayesian-prompt-optimization-multihop-rag" target="_blank" rel="noopener noreferrer" aria-label="Bayesian prompt optimisation on GitHub"><svg class="icon"><use href="#git"/></svg>Code</a>
+    </article>
+    <article class="project">
+      <h3>PromptSmith</h3>
+      <p>PromptSmith helps users turn a rough idea into an image prompt. It asks follow-up questions, suggests different interpretations of a scene and revises the prompt based on feedback.</p>
+      <a href="https://github.com/shaowanwan/promptsmith" target="_blank" rel="noopener noreferrer" aria-label="PromptSmith on GitHub"><svg class="icon"><use href="#git"/></svg>Code</a>
+    </article>
+  </section>
+  <section id="background">
+    <h2>Background</h2>
+    <dl>
+      <div><dt>2024 – 2026</dt><dd>MSc Computer Science</dd><dd>Leiden University</dd></div>
+      <div><dt>2018 – 2023</dt><dd>Machine Learning Tech Lead</dd><dd>Suzhou Jiangduoduo Technology</dd></div>
+      <div><dt>2015 – 2016</dt><dd>MSc Operational Research and Finance</dd><dd>University of Southampton</dd></div>
+      <div><dt>2009 – 2013</dt><dd>BEng Industrial Engineering</dd><dd>Nanjing University of Finance and Economics</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="./mark.svg" alt="" width="42" height="36">Shaowan Liang</a><a href="mailto:shaowan007@gmail.com">shaowan007@gmail.com</a><a href="https://github.com/shaowanwan" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
+</body>
+</html>
