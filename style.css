@@ -31,10 +31,13 @@ nav {gap:clamp(1.7rem,3vw,3rem);font-size:.955rem;font-weight:500;letter-spacing
 .intro {display:grid;grid-template-columns:52% 48%;align-items:center;position:relative;padding:clamp(2.4rem,3.8vw,4.5rem) 0 clamp(3.1rem,4.3vw,5rem)}
 .opening {position:relative;z-index:1;pointer-events:none}
 .opening>* {pointer-events:auto}
+.identity {display:flex;align-items:center;gap:clamp(1rem,1.8vw,1.55rem);margin-bottom:1.75rem}
+.portrait {position:relative;overflow:hidden;flex:none;width:clamp(4.8rem,8.35vw,7.1rem);aspect-ratio:1;border-radius:50%;background:#eef1fa;box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--line)}
+.portrait img {position:absolute;width:220%;height:auto;max-width:none;left:-33%;top:-85%}
 .location {gap:.44rem;color:#596070;font-size:.95rem;letter-spacing:.002em}
 .location .icon {color:var(--blue);width:1.08rem;height:1.08rem}
 h1,h2,h3,h4 {font-family:var(--serif);font-weight:400;text-wrap:balance}
-h1 {font-size:clamp(3rem,6.73vw,5.77rem);letter-spacing:-.062em;line-height:1.05;margin:1.06rem 0 1.28rem -.042em;white-space:nowrap;width:fit-content}
+h1 {font-size:clamp(2.85rem,5.85vw,4.95rem);letter-spacing:-.062em;line-height:1.05;margin:0 0 .65rem -.042em;white-space:nowrap;width:fit-content}
 h1 span,em {color:var(--blue)}
 .lead {font-family:var(--serif);font-size:clamp(1.55rem,2.2vw,1.94rem);max-width:18.8em;letter-spacing:-.025em;line-height:1.24;text-wrap:pretty}
 .bio,.story>p:not(.kicker),.project p,.more p:not(.kicker) {font-size:1.063rem;line-height:1.61;color:var(--body);letter-spacing:-.008em;text-wrap:pretty}
@@ -118,7 +121,9 @@ footer .brand {margin-right:auto;font-size:1.04rem}
   .masthead .brand span {display:none}
   nav {gap:clamp(.85rem,3.6vw,1.68rem);font-size:.95rem}
   .intro {grid-template-columns:1fr;padding:3.3rem 0 2.65rem}
-  h1 {font-size:clamp(2.8rem,12.2vw,5.6rem);margin-top:.86rem}
+  .identity {gap:clamp(.85rem,4vw,1.6rem);margin-bottom:1.5rem}
+  .portrait {width:min(18vw,7.15rem)}
+  h1 {font-size:min(11.25vw,5.1rem);margin-bottom:.55rem}
   .lead {font-size:clamp(1.55rem,4.7vw,1.83rem);max-width:22em}
   .bio {max-width:33em}
   .art {width:min(95%,27rem);margin:1rem auto 0}
@@ -142,6 +147,8 @@ footer .brand {margin-right:auto;font-size:1.04rem}
   .navcv .icon {display:none}
   .brand img {width:2.2rem}
   .intro {padding:2.8rem 0 2rem}
+  .location {font-size:.875rem;gap:.32rem}
+  .location .icon {width:1rem;height:1rem}
   .lead {font-size:1.52rem}
   .bio,.story>p:not(.kicker),.project p,.more p:not(.kicker),dd {font-size:1rem}
   h2 {font-size:2.16rem}
@@ -155,7 +162,6 @@ footer .brand {margin-right:auto;font-size:1.04rem}
 }
 @media(max-width:368px) {
   nav {font-size:.83rem;gap:2.5vw}
-  h1 {font-size:12vw}
   .navcv {padding:.5rem .62rem}
   .brand img {width:1.8rem}
   .more:not([hidden]) {padding:.9rem .5rem}
