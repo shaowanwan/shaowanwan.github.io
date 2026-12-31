@@ -47,7 +47,7 @@ h1 span,em {color:var(--blue)}
 .email {color:white;background:var(--blue);border-radius:40px;padding:.85rem 1.45rem}
 .email:hover {color:white;background:#1634b7}
 .github .icon {font-size:1.14rem}
-.art {position:relative;width:80%;place-self:center;aspect-ratio:56/47;isolation:isolate}
+.art {position:relative;width:64%;place-self:center;aspect-ratio:56/47;isolation:isolate}
 .art:before {content:"";position:absolute;inset:0;background:radial-gradient(circle,#9eaecf 0.73px,transparent 1px) 50% 50% / 18px 18px;mask-image:radial-gradient(ellipse at center,#000 22%,transparent 73%);opacity:.73;z-index:-1}
 .art canvas {display:block;width:100%;height:auto}
 section:not(.intro) {margin:0 0 5.85rem}
@@ -109,7 +109,7 @@ footer .brand {margin-right:auto;font-size:1.04rem}
   .wrap {width:89%}
   .bio {font-size:1rem}
   .intro {grid-template-columns:54% 46%}
-  .art {width:86%}
+  .art {width:69%}
   .actions {margin-top:.75rem}
   .feature {grid-template-columns:36% auto;column-gap:4.5%}
   .plate {min-height:13rem;display:flex;align-items:center}
@@ -126,7 +126,7 @@ footer .brand {margin-right:auto;font-size:1.04rem}
   h1 {font-size:min(11.25vw,5.1rem);margin-bottom:.55rem}
   .lead {font-size:clamp(1.55rem,4.7vw,1.83rem);max-width:22em}
   .bio {max-width:33em}
-  .art {width:min(71%,20.25rem);margin:1rem auto 0}
+  .art {width:min(57%,16.2rem);margin:1rem auto 0}
   .links {margin-top:1.5rem}
   h2 {margin-bottom:1.8rem;gap:1.1rem}
   .feature,.more:not([hidden]) {grid-template-columns:100%;gap:1.5rem}
